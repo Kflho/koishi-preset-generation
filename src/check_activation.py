@@ -4,8 +4,8 @@
 用法:
     python src/check_activation.py [预设路径] [探针 JSON]
 
-不带参数时选 bin/exports/presets/ 下最新的 穗乃香.yml，探针默认
-bin/reference_docs/activation-probes.json。
+不带参数时选 outputs/presets/ 下最新的 穗乃香.yml，探针默认
+docs/reference_docs/activation-probes.json。
 
 判据: 每个探针至少命中 1 个世界书条目，且 expect（正则）出现在命中条目的
 keywords 或 content 里。只检查静态匹配，不调用模型。
@@ -28,7 +28,7 @@ def latest_preset() -> Path:
         key=lambda p: p.stat().st_mtime,
     )
     if not candidates:
-        raise SystemExit('没找到 bin/exports/presets/*/穗乃香.yml，先跑 integrate_preset.js')
+        raise SystemExit('没找到 outputs/presets/*/穗乃香.yml，先跑 integrate_preset.js')
     return candidates[-1]
 
 

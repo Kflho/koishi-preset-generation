@@ -203,7 +203,7 @@
    只写进正文、不写关键词等于没激活；
 4. 先跑 `python src/check_activation.py <产物>`（21 条探针全 OK）再测对话；
 5. `node src/integrate_preset.js 10.26-r30`；
-6. `node src/validate_preset.js 'bin/exports/presets/10.26-r30/穗乃香.yml'`；
+6. `node src/validate_preset.js 'outputs/presets/10.26-r30/穗乃香.yml'`；
 7. 线上对话测试（见 `test-matrix-2026-10-23.md` 新增段，flash）；
 8. 记录：`dev/dialogues/2026-10-26-r30.md`（gitignored）。
 

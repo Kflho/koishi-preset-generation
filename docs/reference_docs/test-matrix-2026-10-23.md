@@ -71,8 +71,8 @@ node src/audit_world_book.js
 落点：预设 `#### 角色互动对话示例`（8 条）与 `#### 特殊互动对话示例`（16 条）；
 素材：`穗乃香_世界书.yml` 的 `特殊互动素材` / `特殊互动素材_同作品声优` / `特殊互动素材_跨作品共演`
 三张事实卡（各 ≤600 字符，卡开头标 `特殊互动分类`）。
-素材卡：`bin/reference_docs/research-special-interaction-2026-10-26.md`。
-例子银行：`bin/reference_docs/dialogue-examples-special-2026-10-26.md`。
+素材卡：`docs/reference_docs/research-special-interaction-2026-10-26.md`。
+例子银行：`docs/reference_docs/dialogue-examples-special-2026-10-26.md`。
 判分：趣味性 / 互动性 1–5 分（≥4 合格）；出现自曝虚构、履历朗读、元信息词即退步。
 预设调试：新增内容后必跑；见 `prompt-skill-2026-10-23.md`「预设调试」。
 
@@ -116,7 +116,7 @@ node src/audit_world_book.js
 > 旧的 pro 房间才需要手动切）。
 > r23（2026-10-26）：QQ 实测「本名阳子」不激活——`本名陽子` 只写在 2023 未来正文里、没有
 > 关键词；`渚的声优` 问法也没覆盖。新增 `src/check_activation.py` + 16 条探针
-> （`bin/reference_docs/activation-probes.json`）：首次跑出 2 个问题（`渚的声优` 未命中、
+> （`docs/reference_docs/activation-probes.json`）：首次跑出 2 个问题（`渚的声优` 未命中、
 > 穗乃果探针写错），修后 16/16；记录 `dev/dialogues/2026-10-26-r23.md`。
 > r29/r30（2026-10-26）：特殊互动改为「按类写回答思路 + 具体例子」，世界书条目开头标
 > `特殊互动分类：…`；七咲逢×絢辻詞归入「声优互动·跨作品共演」，不停在「不认识」，落到

@@ -2,8 +2,8 @@
  * 预设文件格式校验脚本
  * 对照 ChatLuna 预设文档逐项检查生成的预设是否符合规范
  * 用法: node src/validate_preset.js [日期|路径]
- *   不带参数 → 校验今天的 bin/exports/presets/<MM.DD>/穗乃香.yml
- *   带日期   → 校验 bin/exports/presets/<MM.DD>/穗乃香.yml
+ *   不带参数 → 校验今天的 outputs/presets/<MM.DD>/穗乃香.yml
+ *   带日期   → 校验 outputs/presets/<MM.DD>/穗乃香.yml
  *   带路径   → 校验指定 .yml 文件
  */
 
@@ -328,5 +328,5 @@ if (errors.length === 0 && warnings.length === 0) {
   }
 }
 
-console.log('\n规范: bin/requirements/预设文档.md + CLAUDE.md §世界书条目编写守则');
+console.log('\n规范: docs/requirement_docs/预设文档.md + CLAUDE.md §世界书条目编写守则');
 process.exit(errors.length > 0 ? 1 : 0);

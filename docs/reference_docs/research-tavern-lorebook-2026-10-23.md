@@ -8,9 +8,9 @@
 
 | 级别 | 来源 | 抓取日期 |
 |---|---|---|
-| 一手 | 本仓 `bin/requirements/世界书/光之美少女世界书酒馆版.json`（1.53 MB，179 条） | 2026-10-23 |
+| 一手 | 本仓 `docs/requirement_docs/世界书/光之美少女世界书酒馆版.json`（1.53 MB，179 条） | 2026-10-23 |
 | 一手 | SillyTavern 官方文档 World Info <https://docs.sillytavern.app/usage/core-concepts/worldinfo/> | 2026-10-23 |
-| 一手 | 本仓 `bin/requirements/预设文档.md`（ChatLuna 侧格式） | 2026-10-23 |
+| 一手 | 本仓 `docs/requirement_docs/预设文档.md`（ChatLuna 侧格式） | 2026-10-23 |
 | 二手 | `CLAUDE.md` 的转换记录（`convert_world_book.js` 的行为） | 2026-10-23 |
 
 原文副本：`dev/dialogues/_research/sillytavern-worldinfo.txt`。

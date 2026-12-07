@@ -9,7 +9,7 @@
 
 ### 1. ChatLuna 预设格式文档（内部一手）
 
-- 来源：`bin/requirements/预设文档.md`（仓库自带；本机 2026-10-23 读）
+- 来源：`docs/requirement_docs/预设文档.md`（仓库自带；本机 2026-10-23 读）
 - 主张：预设 = `keywords` + `prompts` + `world_lores` + `format_user_prompt` + `config`；
   世界书第一条无 `keywords` 的项是默认配置（`scanDepth`/`tokenLimit`/`recursiveScan`/
   `maxRecursionDepth`）；条目支持 `keywords`（可正则）、`constant`、`matchWholeWord`、

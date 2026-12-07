@@ -6,7 +6,7 @@
 ## 常用命令
 
 ```bash
-node src/integrate_preset.js            # 拼接到 bin/exports/presets/<今天 MM.DD>/
+node src/integrate_preset.js            # 拼接到 outputs/presets/<今天 MM.DD>/
 node src/integrate_preset.js 10.23-r1   # 指定轮次标签（别复用旧标签，旧目录不覆盖）
 node src/validate_preset.js <日期或产物路径>   # 0 errors 才算通过
 node src/audit_world_book.js            # 世界书体检：常驻大小/单字关键词/递归风险
@@ -21,10 +21,10 @@ python src/check_activation.py          # 世界书激活自检：探针问题 �
 
 ```text
 src/                       脚本（integrate / validate / audit / prune / convert / extract）
-bin/requirements/          手写源文件（预设、世界书；酒馆 JSON 只读）
-bin/reference_docs/        调研与规范（角色调研、提示词 skill 调研、skill 草案）
-bin/exports/presets/       生成物，按轮次归档，gitignore
-bin/data/                  中间产物，gitignore（保留 .gitkeep）
+docs/requirement_docs/          手写源文件（预设、世界书；酒馆 JSON 只读）
+docs/reference_docs/        调研与规范（角色调研、提示词 skill 调研、skill 草案）
+outputs/presets/       生成物，按轮次归档，gitignore
+data/                  中间产物，gitignore（保留 .gitkeep）
 dev/                       开发专属（对话测试脚本、日志、当轮记录），gitignore
 ```
 
@@ -43,15 +43,15 @@ dev/                       开发专属（对话测试脚本、日志、当轮�
 
 ## 文档
 
-- `bin/reference_docs/prompt-skill-2026-10-23.md`：提示词撰写/修改的执行单（分层、检查项、指标；
+- `docs/reference_docs/prompt-skill-2026-10-23.md`：提示词撰写/修改的执行单（分层、检查项、指标；
   含「对话例子编写 / 三类例子 / 预设调试」章）；
-- `bin/reference_docs/prompt-skill-research-2026-10-23.md`：调研证据卡（ChatLuna 文档/源码、
+- `docs/reference_docs/prompt-skill-research-2026-10-23.md`：调研证据卡（ChatLuna 文档/源码、
   SillyTavern、Anthropic 教程）；
-- `bin/reference_docs/research-special-interaction-2026-10-26.md`：特殊互动素材卡（声优/同年代/
+- `docs/reference_docs/research-special-interaction-2026-10-26.md`：特殊互动素材卡（声优/同年代/
   同题材/同公司/作者/名字/关键剧情，含 2004 时间线边界）；
-- `bin/reference_docs/dialogue-examples-special-2026-10-26.md`：特殊互动对话例子银行（24 条 +
+- `docs/reference_docs/dialogue-examples-special-2026-10-26.md`：特殊互动对话例子银行（24 条 +
   互动点 + 退化判据 + 测试映射；含同班/同系列声优梗与履历挡板）；
-- `bin/reference_docs/research-character-2026-10-23.md`：角色官方设定与二创边界；
-- `bin/reference_docs/research-story-2026-10-23.md`：作品世界观、舞台、时间线与知识边界；
-- `bin/reference_docs/research-tavern-lorebook-2026-10-23.md`：酒馆世界书写法惯例与字段映射；
+- `docs/reference_docs/research-character-2026-10-23.md`：角色官方设定与二创边界；
+- `docs/reference_docs/research-story-2026-10-23.md`：作品世界观、舞台、时间线与知识边界；
+- `docs/reference_docs/research-tavern-lorebook-2026-10-23.md`：酒馆世界书写法惯例与字段映射；
 - `CLAUDE.md`：构建流水线、YAML 禁区、世界书守则的完整说明。

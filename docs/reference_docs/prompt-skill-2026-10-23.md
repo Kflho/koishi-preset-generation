@@ -22,14 +22,14 @@
 | 对话示例 | `#### 对话示例`、`#### 角色互动对话示例`、`#### 特殊互动对话示例` | 可在用户要求下**增补**；先草稿、后合入；不删改现有示例 |
 | 规则层 | `### 角色扮演强制规则`、`config.loreBooksPrompt` | 可改，需写依据 |
 | 关键词层 | `keywords`、`scanDepth`、`caseSensitive`、条目切分、顺序 | 可改，需写依据 |
-| 产物层 | `bin/exports/`、`dev/` 日志 | 只生成、不手改 |
+| 产物层 | `outputs/`、`dev/` 日志 | 只生成、不手改 |
 
 人设核心要动的，先出回执说明改什么/为什么/依据，**等用户确认**。
 
 ## 输入
 
 1. 用户原话（必须原文引用，不改写、不润色）；
-2. 当前源文件：`bin/requirements/穗乃香_预设/穗乃香_预设.yml`、`bin/requirements/世界书/*.yml`；
+2. 当前源文件：`docs/requirement_docs/穗乃香_预设/穗乃香_预设.yml`、`docs/requirement_docs/世界书/*.yml`；
 3. 最近一次对话日志（`dev/dialogues/logs/*.jsonl`）与命中计划（`lores_match.py` 输出）；
 4. `validate_preset.js` / `audit_world_book.js` 的输出；
 5. 对话例子素材（声优履历、同年代/同题材作品、制作公司、作者、关键剧情）与来源；
@@ -79,7 +79,7 @@
 - [ ] 注入模板：`loreBooksPrompt` 只能有一个 `{input}` 变量；措辞声明「这是你早已知道的事」，
       不写「你必须……」
 - [ ] 重复关键词 / 重复 world_lores 段（validate 会报）
-- [ ] 人设层零 diff：`git diff -- bin/requirements/穗乃香_预设/穗乃香_预设.yml` 里没有人设核心改动
+- [ ] 人设层零 diff：`git diff -- docs/requirement_docs/穗乃香_预设/穗乃香_预设.yml` 里没有人设核心改动
 - [ ] 对话示例：新增放独立子节（展现人设 / 角色互动 / 特殊互动）；现有示例 0 diff；每条有触发 + 台词 + 情绪/钩子
 - [ ] 角色互动事实与世界书一致；特殊互动素材在 `特殊互动素材` 条目
 - [ ] 素材/知识在世界书，风格/例子在预设（不反着放）
@@ -100,10 +100,10 @@
 ## 产出物
 
 - 源文件 diff（逐条可读）；
-- 新产物目录 `bin/exports/presets/10.23-rN/`（旧目录不动）；
+- 新产物目录 `outputs/presets/10.23-rN/`（旧目录不动）；
 - 对话日志 `dev/dialogues/logs/<日期>-rN.jsonl`；
 - 当轮记录 `dev/dialogues/<日期>-rN.md`；
-- 特殊互动素材卡与对话例子提案（`bin/reference_docs/research-special-interaction-*.md`、
+- 特殊互动素材卡与对话例子提案（`docs/reference_docs/research-special-interaction-*.md`、
   `dialogue-examples-special-*.md`）；
 - 分层落点：世界书 `特殊互动素材` 条目 diff + 预设三个对话示例子节 diff；
 - 新用例日志与判定（趣味性 1–5 分、是否回滚、是否跑过预设调试）。
@@ -304,7 +304,7 @@ world_lores:
 ```text
 dev/dialogues/<YYYY-MM-DD>-rN.md       # 当轮记录：输入、命中条目、输出、判定
 dev/dialogues/logs/<日期>-rN.jsonl      # 原始日志
-bin/reference_docs/test-matrix-<日期>.md  # 覆盖表（不覆盖旧版）
+docs/reference_docs/test-matrix-<日期>.md  # 覆盖表（不覆盖旧版）
 ```
 
 每轮至少记录：命令、模型与参数、命中条目（离线匹配结果）、输出、判定。
@@ -313,7 +313,7 @@ bin/reference_docs/test-matrix-<日期>.md  # 覆盖表（不覆盖旧版）
 
 ```bash
 node src/integrate_preset.js <tag>
-node src/validate_preset.js 'bin/exports/presets/<tag>/<角色>.yml'
+node src/validate_preset.js 'outputs/presets/<tag>/<角色>.yml'
 node dev/dialogues/dialog_client.cjs --inst <实例> --cases <cases.json> --out <log.jsonl>
 python dev/dialogues/summarize.py <log.jsonl>
 node src/audit_world_book.js
@@ -444,7 +444,7 @@ node src/audit_world_book.js
    确认，再发正式用例；
 4. 命中：`python dev/dialogues/lores_match.py --preset <新产物> --log <日志> --out <plan.json>`；
    新增专名 / 条目后先跑静态激活自检：`python src/check_activation.py <新产物>`
-   （探针在 `bin/reference_docs/activation-probes.json`），全 OK 再进对话测试；
+   （探针在 `docs/reference_docs/activation-probes.json`），全 OK 再进对话测试；
 5. 记录：`dev/dialogues/<日期>-rN.md`，写「现象 → 改动 → 复测 → 结论」；
 6. 测什么：忠实性（人设表现 / 已知知识 / 其他角色互动）+ 趣味性（特殊互动：自己 VA /
    同作品其他角色 / 同系列 / 跨作品 / 名字梗 / 履历复读）；改完再测，直到没有问题（用户文档 2.6）。
@@ -503,7 +503,7 @@ node src/audit_world_book.js
 1. **密钥不进库**：放本机 `local.json` 或环境变量，`.gitignore` 挡住；日志打码；
 2. **并发有上限**：4–8，429/5xx/超时指数退避；单条失败隔离重试（≤2 次），
    仍失败写 `failed.json`，不影响整批；
-3. **只写暂存**：结果落 `bin/data/` 或 `dev/`，人工抽检 ≥10%（不少于 3 条）后合入源文件；
+3. **只写暂存**：结果落 `data/` 或 `dev/`，人工抽检 ≥10%（不少于 3 条）后合入源文件；
 4. **提示词固定可复现**：模板版本化（含正例/反例），`temperature=0`，记录模型名；
 5. **分批与断点**：一批 ≤20 条，`manifest.json` 记状态，可 `--resume`；
 6. **成本可见**：记录调用数、prompt/completion tokens、耗时。
@@ -529,7 +529,7 @@ node src/audit_world_book.js
 ## 参考实现
 
 `ko_01/dev/rewrite/rewrite_lores.py`（清单/并发/重试/暂存/续跑/统计），
-提示词模板 `ko_01/bin/requirements/rewrite-prompt-2026-10-23.md`。
+提示词模板 `ko_01/docs/requirement_docs/rewrite-prompt-2026-10-23.md`。
 
 
 

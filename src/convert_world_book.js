@@ -15,7 +15,7 @@ if (!process.argv.includes('--force')) {
 // Read source world book
 const source = JSON.parse(
   fs.readFileSync(
-    path.join(root, 'bin/requirements/世界书/光之美少女世界书酒馆版.json'),
+    path.join(root, 'docs/requirement_docs/世界书/光之美少女世界书酒馆版.json'),
     'utf8'
   )
 );
@@ -136,7 +136,7 @@ for (const entry of constantEntries) {
 }
 
 // Write output
-const outPath = path.join(root, 'bin/requirements/世界书/光之美少女世界书Koishi版.yml');
+const outPath = path.join(root, 'docs/requirement_docs/世界书/光之美少女世界书Koishi版.yml');
 fs.writeFileSync(outPath, yaml, 'utf8');
 console.log(`Written to: ${outPath}`);
 console.log(`Output size: ${(fs.statSync(outPath).size / 1024).toFixed(1)} KB`);
